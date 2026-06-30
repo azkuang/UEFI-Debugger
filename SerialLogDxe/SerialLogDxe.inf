@@ -1,0 +1,33 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = SerialLogDxe
+  FILE_GUID = 05fc4df5-6e01-423c-b92c-b06defc988ea
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 1.0
+  ENTRY_POINT = SerialLogDxeEntry
+
+[Sources]
+  SerialLogDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  MyPkg/MyPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  MemoryAllocationLib
+  DevicePathLib
+  HwInfoLib
+  PrintLib
+
+[Protocols]
+  gEfiSerialIoProtocolGuid
+
+[Guids]
+  gEfiEventReadyToBootGuid
+
+[DEPEX]
+  TRUE
